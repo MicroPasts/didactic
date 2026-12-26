@@ -1,0 +1,57 @@
+{
+  "name": "didactic-museum-workbench",
+  "version": "1.0.0",
+  "description": "Interactive, client-side Museum Label, Alt-Text & Extended Description Workbench for museums, galleries, archives, and heritage teams.",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/didactic.umd.cjs",
+  "module": "./dist/didactic.js",
+  "exports": {
+    ".": {
+      "import": "./dist/didactic.js",
+      "require": "./dist/didactic.umd.cjs"
+    },
+    "./style.css": "./dist/didactic.css",
+    "./prompts": "./src/prompts.js",
+    "./readability": "./src/readability.js",
+    "./export": "./src/export.js",
+    "./providers": "./src/providers/index.js"
+  },
+  "files": [
+    "dist",
+    "src",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run build:lib && npm run build:docs",
+    "build:lib": "vite build --config vite.lib.config.js",
+    "build:docs": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.js"
+  },
+  "keywords": [
+    "museum",
+    "glam",
+    "heritage",
+    "alt-text",
+    "accessibility",
+    "iiif",
+    "ollama",
+    "gemini",
+    "claude",
+    "openai",
+    "label-writing",
+    "a11y"
+  ],
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.0",
+    "tailwindcss": "^4.1.0",
+    "vite": "^6.2.0"
+  },
+  "allowScripts": {
+    "esbuild@0.25.12": true,
+    "fsevents@2.3.3": true
+  }
+}
