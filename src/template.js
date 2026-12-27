@@ -317,12 +317,14 @@ export function renderWorkbenchTemplate({ instanceId, showThemeToggle = true }) 
             </div>
 
             <!-- Ollama CORS Guidance -->
-            <div data-role="ollama-cors-help" class="md:col-span-2 rounded-lg border border-teal-200 dark:border-teal-900 bg-teal-50/70 dark:bg-teal-950/40 px-3.5 py-2.5 text-xs text-teal-950 dark:text-teal-100">
+            <div data-role="ollama-cors-help" class="md:col-span-2 rounded-lg border border-teal-200 dark:border-teal-900 bg-teal-50/70 dark:bg-teal-950/40 px-3.5 py-2.5 text-xs text-teal-950 dark:text-teal-100 space-y-1">
               <p class="font-semibold">Local Ollama CORS Setup (<code class="font-mono">OLLAMA_ORIGINS</code>)</p>
-              <p class="mt-1 text-teal-900 dark:text-teal-200">
-                To allow this browser page to talk to local Ollama, start Ollama with:
-                <code class="font-mono bg-white/80 dark:bg-stone-900 px-1.5 py-0.5 rounded">OLLAMA_ORIGINS="*" ollama serve</code>
-                (macOS app: <code class="font-mono bg-white/80 dark:bg-stone-900 px-1.5 py-0.5 rounded">launchctl setenv OLLAMA_ORIGINS "*"</code> then restart Ollama).
+              <p class="text-teal-900 dark:text-teal-200">
+                Allow this page to reach local Ollama by setting <code class="font-mono bg-white/80 dark:bg-stone-900 px-1 py-0.5 rounded">OLLAMA_ORIGINS="*"</code>
+                (or <code class="font-mono bg-white/80 dark:bg-stone-900 px-1 py-0.5 rounded">https://micropasts.github.io</code>) before starting Ollama.
+              </p>
+              <p class="text-amber-900 dark:text-amber-200">
+                <strong>Browser note:</strong> Safari will likely block <code class="font-mono">https://</code> pages from accessing local <code class="font-mono">http://localhost:11434</code> — please use <strong>Firefox</strong> or <strong>Chrome</strong> for local Ollama.
               </p>
             </div>
           </div>

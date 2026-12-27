@@ -31,28 +31,82 @@ Didactic runs **entirely in the browser with no backend server**:
 
 ## Local Ollama Setup (`OLLAMA_ORIGINS`)
 
-Because browsers enforce CORS on requests from web pages to `http://localhost:11434`, start Ollama with `OLLAMA_ORIGINS` configured to allow your workbench origin (or `*` for local development):
+Because browsers enforce CORS on requests from web pages to `http://localhost:11434`, configure `OLLAMA_ORIGINS` before starting Ollama. You can either allow all origins (`*`) for convenience, or scope it specifically to `https://micropasts.github.io` (comma-separated origins are supported).
 
-### macOS (Ollama Desktop App)
+> **Browser compatibility note:** Safari blocks `https://` pages from making requests to `http://localhost:11434` (mixed-content / local-network restriction). When using the hosted GitHub Pages demo with local Ollama, use **Firefox** or **Chrome**.
+
+### Standard Ollama Install — macOS Desktop App
 ```bash
+# Option A: Allow only micropasts.github.io (recommended)
+launchctl setenv OLLAMA_ORIGINS "https://micropasts.github.io"
+
+# Option B: Allow all origins (useful if also testing on localhost)
 launchctl setenv OLLAMA_ORIGINS "*"
-# Quit and reopen the Ollama app, then pull a vision model:
-ollama pull gemma3
-# or: ollama pull llama3.2-vision
+```
+Quit and reopen the **Ollama** app from the menu bar, then pull a vision model (or use the **Pull Vision Model** button inside Provider Settings):
+```bash
+ollama pull gemma3:4b
+# or: ollama pull llama3.2-vision:11b
 ```
 
-### Linux / Terminal (`ollama serve`)
+### Homebrew Ollama Install (`brew install ollama`) on macOS
+
+#### 1. Quick interactive run (foreground)
+Stop the background service first so port `11434` is free, then start Ollama with `OLLAMA_ORIGINS`:
 ```bash
+brew services stop ollama
+
+# Allow micropasts.github.io only:
+OLLAMA_ORIGINS="https://micropasts.github.io" ollama serve
+
+# Or allow all origins:
 OLLAMA_ORIGINS="*" ollama serve
 ```
 
-### Windows (PowerShell)
+#### 2. Persistent Homebrew background service (`brew services`)
+To keep `OLLAMA_ORIGINS` active across reboots when running Ollama via `brew services`:
+```bash
+# Stop the service
+brew services stop ollama
+
+# Add OLLAMA_ORIGINS to the Homebrew LaunchAgent plist
+# (Replace "https://micropasts.github.io" with "*" to allow all origins)
+/usr/libexec/PlistBuddy -c "Add :EnvironmentVariables dict" ~/Library/LaunchAgents/homebrew.mxcl.ollama.plist 2>/dev/null || true
+/usr/libexec/PlistBuddy -c "Delete :EnvironmentVariables:OLLAMA_ORIGINS" ~/Library/LaunchAgents/homebrew.mxcl.ollama.plist 2>/dev/null || true
+/usr/libexec/PlistBuddy -c "Add :EnvironmentVariables:OLLAMA_ORIGINS string https://micropasts.github.io" ~/Library/LaunchAgents/homebrew.mxcl.ollama.plist
+
+# Restart the service
+brew services start ollama
+```
+*(You can pass multiple origins as a comma-separated list, e.g. `https://micropasts.github.io,http://localhost:5173`.)*
+
+### Standard Ollama Install — Linux (`systemd` or terminal)
+```bash
+# Foreground terminal:
+OLLAMA_ORIGINS="https://micropasts.github.io" ollama serve
+# or:
+OLLAMA_ORIGINS="*" ollama serve
+```
+For the Linux `systemd` service, run `sudo systemctl edit ollama.service` and add:
+```ini
+[Service]
+Environment="OLLAMA_ORIGINS=https://micropasts.github.io"
+# Or: Environment="OLLAMA_ORIGINS=*"
+```
+Then reload and restart:
+```bash
+sudo systemctl daemon-reload && sudo systemctl restart ollama
+```
+
+### Standard Ollama Install — Windows (PowerShell)
 ```powershell
+# Current session (micropasts.github.io only):
+$env:OLLAMA_ORIGINS="https://micropasts.github.io"
+# Or allow all origins:
 $env:OLLAMA_ORIGINS="*"
 ollama serve
 ```
-
-For production intranets, replace `"*"` with your exact origin (e.g., `https://museum.example.org`).
+To persist it for the Windows Ollama app, set a User Environment Variable named `OLLAMA_ORIGINS` to `https://micropasts.github.io` (or `*`) in **System Properties → Environment Variables**, then quit and reopen Ollama.
 
 ---
 
